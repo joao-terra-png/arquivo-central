@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquivo Central de Casos</title>
+<meta name="claude:search" content="Arquivo de casos de investigação para jogar em casa. Digite o código impresso na capa do dossiê para abrir o caso, ouvir e assistir às evidências digitais, destravar terminais secretos e conferir o relatório final. Visual de pasta de inquérito policial à noite, com carimbos vermelhos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600;800&family=Libre+Baskerville:wght@400;700&family=Caveat:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#" class="brand" id="home-link">Arquivo Central <span>de casos</span></a>
+  <span class="top-note">Delegacia de Casos Especiais</span>
+</header>
+
+<main id="home" class="view">
+  <section class="hero">
+    <div class="folder" aria-hidden="true">
+      <div class="tab">INQUÉRITO</div>
+      <div class="paper p1"></div><div class="paper p2"></div>
+      <div class="stamp">CONFIDENCIAL</div>
+      <div class="label">Nº ____/____<br>Vítima: __________<br>Situação: <b>EM ABERTO</b></div>
+    </div>
+    <div class="hero-text">
+      <h1>Abra um caso</h1>
+      <p>Digite o código impresso na capa do seu dossiê. Aqui ficam as gravações, os vídeos, os terminais lacrados e o relatório final de cada investigação.</p>
+      <form id="code-form" class="code-form" autocomplete="off">
+        <label for="code">Código do caso</label>
+        <div class="row">
+          <input id="code" name="code" placeholder="Ex.: VE-1309" spellcheck="false" autocapitalize="characters">
+          <button type="submit">Abrir</button>
+        </div>
+        <p id="code-msg" class="msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <section class="recent" id="recent-wrap" hidden>
+    <h2>Abertos neste navegador</h2>
+    <ul id="recent"></ul>
+  </section>
+  <section class="how">
+    <h2>Como funciona</h2>
+    <ol class="steps">
+      <li><b>Leia o dossiê.</b> Documentos, mapas, fotos e depoimentos ficam no papel.</li>
+      <li><b>Abra as evidências digitais.</b> Áudios e vídeos só existem aqui.</li>
+      <li><b>Procure portas escondidas.</b> Senhas e segredos estão espalhados pelo material.</li>
+      <li><b>Entregue o relatório.</b> O site diz quantas respostas estão certas, sem estragar a surpresa.</li>
+    </ol>
+  </section>
+</main>
+
+<main id="case" class="view" hidden></main>
+
+<div id="dlg" class="dlg" hidden>
+  <div class="dlg-box" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+    <h3 id="dlg-title">Abrir o envelope da solução?</h3>
+    <p>Isso encerra a investigação e mostra tudo. Para confirmar, digite <b>DESISTO</b>.</p>
+    <input id="dlg-input" autocomplete="off" spellcheck="false">
+    <div class="row"><button id="dlg-cancel" class="ghost" type="button">Voltar ao caso</button><button id="dlg-ok" type="button">Abrir envelope</button></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
