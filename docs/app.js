@@ -68,6 +68,15 @@ function mediaBox(m, legenda) {
   if (legenda) box.append(el('figcaption', { text: legenda }));
   return box;
 }
+function transcript(lines) {
+  if (!lines?.length) return null;
+  const d = el('details', { class: 'transcript' }, el('summary', { text: 'Ler transcrição' }));
+  for (const [who, txt] of lines) {
+    if (!who) d.append(el('p', { class: 'sfx', text: txt }));
+    else d.append(el('p', {}, el('b', { text: who + ': ' }), txt));
+  }
+  return d;
+}
 function renderBlocks(blocks) {
   const wrap = el('div', { class: 'content' });
   for (const b of blocks) {
@@ -85,7 +94,7 @@ function renderBlocks(blocks) {
         el('div', { class: 'subj', text: b.assunto }),
         el('div', { text: b.corpo })));
     } else if (b.media) {
-      wrap.append(el('figure', {}, mediaBox(b.media, b.legenda)));
+      wrap.append(el('figure', {}, mediaBox(b.media, b.legenda), transcript(b.transcricao)));
     }
   }
   return wrap;
@@ -161,7 +170,7 @@ function renderPhase(ph, idx) {
     el('h2', { text: 'Evidências digitais' }),
     el('p', { class: 'sub', text: 'Material que não cabe no papel. Abra quando o dossiê pedir, ou quando quiser.' }),
     el('div', { class: 'grid' }, ph.evidencias.map(e => el('article', { class: 'ev' },
-      el('span', { class: 'tag', text: e.id }), el('h3', { text: e.titulo }), el('p', { text: e.descricao }), mediaBox(e.media))))));
+      el('span', { class: 'tag', text: e.id }), el('h3', { text: e.titulo }), el('p', { text: e.descricao }), mediaBox(e.media), transcript(e.transcricao))))));
   if (ph.terminais?.length) sec.append(el('section', { class: 'blk' },
     el('h2', { text: 'Portas trancadas' }),
     el('p', { class: 'sub', text: 'Nem tudo foi aberto pela perícia. As chaves estão em algum lugar do material.' }),

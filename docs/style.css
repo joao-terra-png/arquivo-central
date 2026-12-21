@@ -92,3 +92,8 @@ figure{margin:12px 0}figcaption{font-size:14px;opacity:.8;margin-top:4px}
 .term.open{grid-column:1/-1}
 .phase+.phase{margin-top:64px;padding-top:28px;border-top:3px dashed var(--red)}
 .phase-h{font-size:30px;margin-top:28px;color:var(--paper)}
+
+.transcript{margin-top:10px;font-size:.92em;border-top:1px dashed rgba(127,127,127,.35);padding-top:8px}
+.transcript summary{cursor:pointer;font-weight:600;opacity:.85}
+.transcript p{margin:6px 0;line-height:1.45}
+.transcript .sfx{font-style:italic;opacity:.7}
